@@ -1,6 +1,7 @@
+
 import { useState } from 'react'
-import { Button, HStack, Heading, Stack } from '@chakra-ui/react'
-import { LuPlus } from 'react-icons/lu'
+import { Alert, Button, HStack, Heading, Stack } from '@chakra-ui/react'
+import { LuPlus, LuShieldAlert } from 'react-icons/lu'
 import EmployeeFormDialog from '@/components/dialogs/EmployeeFormDialog'
 import EmployeeTable from '@/components/Employees/EmployeeTable'
 import { useEmployees } from '@/hooks/useEmployees'
@@ -29,13 +30,41 @@ export default function Employees() {
     return (
         <Stack w='100%' gap='1.25rem'>
             <HStack justify='space-between' align='center' flexWrap='wrap' gap='0.75rem'>
-                <Heading fontSize={{ base: '1.25rem', md: '1.5rem' }} fontWeight='600'>Employees</Heading>
-                <Button size={{ base: 'xs', md: 'sm' }} onClick={handleAddClick}><LuPlus /> Add Employee</Button>
+                <Heading fontSize={{ base: '1.25rem', md: '1.5rem' }} fontWeight='600'>
+                    Employees
+                </Heading>
+
+                <Button size={{ base: 'xs', md: 'sm' }} onClick={handleAddClick}>
+                    <LuPlus /> Add Employee
+                </Button>
             </HStack>
 
-            <EmployeeTable employees={employees} onEdit={handleEditClick} onDelete={deleteEmployee} />
+            <Alert.Root status='warning' variant='subtle' borderRadius='md'>
+                <Alert.Indicator>
+                    <LuShieldAlert />
+                </Alert.Indicator>
+                <Alert.Content>
+                    <Alert.Description>
+                        Sensitive contact fields and edits are restricted.
+                    </Alert.Description>
+                </Alert.Content>
+            </Alert.Root>
 
-            {dialogOpen && <EmployeeFormDialog key={selected?.id ?? 'new'} open={dialogOpen} employee={selected} onClose={() => setDialogOpen(false)} onSubmit={handleSubmit} />}
+            <EmployeeTable
+                employees={employees}
+                onEdit={handleEditClick}
+                onDelete={deleteEmployee}
+            />
+
+            {dialogOpen && (
+                <EmployeeFormDialog
+                    key={selected?.id ?? 'new'}
+                    open={dialogOpen}
+                    employee={selected}
+                    onClose={() => setDialogOpen(false)}
+                    onSubmit={handleSubmit}
+                />
+            )}
         </Stack>
     )
 }
