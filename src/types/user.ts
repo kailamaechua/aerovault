@@ -1,3 +1,4 @@
+
 export const USER_TABLE = 'ems-users'
 
 export interface AppUser {
@@ -14,4 +15,8 @@ export const USER_FIELDS: { key: 'full_name' | 'email'; label: string; type?: st
     { key: 'email', label: 'Email', type: 'email', required: true, placeholder: 'user@company.com' },
 ]
 
-export const EMPTY_USER_FORM: UserFormValues = { full_name: '', email: '', is_admin: false }
+export const EMPTY_USER_FORM: UserFormValues = {
+    full_name: '',
+    email: '',
+    is_admin: false
+}

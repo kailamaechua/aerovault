@@ -5,9 +5,11 @@ import { LuPlus, LuShieldAlert } from 'react-icons/lu'
 import UserFormDialog from '@/components/dialogs/UserFormDialog'
 import UserTable from '@/components/Users/UserTable'
 import { useUsers } from '@/hooks/useUsers'
+import { useCurrentUser } from '@/hooks/useCurrentUser'
 
 export default function Users() {
-    const { users, addUser } = useUsers()
+    const { userId, isAdmin, loading: roleLoading } = useCurrentUser()
+    const { users, addUser, loading } = useUsers(isAdmin, userId, roleLoading)
     const [dialogOpen, setDialogOpen] = useState(false)
 
     return (
@@ -17,25 +19,31 @@ export default function Users() {
                     Users
                 </Heading>
 
-                <Button size={{ base: 'xs', md: 'sm' }} onClick={() => setDialogOpen(true)}>
-                    <LuPlus /> Add User
-                </Button>
+                {!roleLoading && isAdmin && (
+                    <Button size={{ base: 'xs', md: 'sm' }} onClick={() => setDialogOpen(true)}>
+                        <LuPlus /> Add User
+                    </Button>
+                )}
             </HStack>
 
-            <Alert.Root status='warning' variant='subtle' borderRadius='md'>
-                <Alert.Indicator>
-                    <LuShieldAlert />
-                </Alert.Indicator>
-                <Alert.Content>
-                    <Alert.Description>
-                        Sensitive contact fields and edits are restricted.
-                    </Alert.Description>
-                </Alert.Content>
-            </Alert.Root>
+            {!roleLoading && !isAdmin && (
+                <Alert.Root status='warning' variant='subtle' borderRadius='md'>
+                    <Alert.Indicator>
+                        <LuShieldAlert />
+                    </Alert.Indicator>
+                    <Alert.Content>
+                        <Alert.Description>
+                            Sensitive contact fields and edits are restricted.
+                        </Alert.Description>
+                    </Alert.Content>
+                </Alert.Root>
+            )}
 
-            <UserTable users={users} />
+            {!loading && (
+                <UserTable users={users} />
+            )}
 
-            {dialogOpen && (
+            {dialogOpen && isAdmin && (
                 <UserFormDialog
                     open={dialogOpen}
                     user={null}

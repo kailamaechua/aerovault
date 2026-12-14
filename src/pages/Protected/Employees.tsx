@@ -1,14 +1,16 @@
 
 import { useState } from 'react'
-import { Alert, Button, HStack, Heading, Stack } from '@chakra-ui/react'
-import { LuPlus, LuShieldAlert } from 'react-icons/lu'
+import { Button, HStack, Heading, Stack, Alert } from '@chakra-ui/react'
+import { LuPlus } from 'react-icons/lu'
 import EmployeeFormDialog from '@/components/dialogs/EmployeeFormDialog'
 import EmployeeTable from '@/components/Employees/EmployeeTable'
 import { useEmployees } from '@/hooks/useEmployees'
+import { useCurrentUser } from '@/hooks/useCurrentUser'
 import type { Employee, EmployeeFormValues } from '@/types/employee'
 
 export default function Employees() {
     const { employees, addEmployee, updateEmployee, deleteEmployee } = useEmployees()
+    const { isAdmin, loading } = useCurrentUser()
     const [dialogOpen, setDialogOpen] = useState(false)
     const [selected, setSelected] = useState<Employee | null>(null)
 
@@ -34,29 +36,29 @@ export default function Employees() {
                     Employees
                 </Heading>
 
-                <Button size={{ base: 'xs', md: 'sm' }} onClick={handleAddClick}>
-                    <LuPlus /> Add Employee
-                </Button>
+                {!loading && isAdmin && (
+                    <Button size={{ base: 'xs', md: 'sm' }} onClick={handleAddClick}>
+                        <LuPlus /> Add Employee
+                    </Button>
+                )}
             </HStack>
 
-            <Alert.Root status='warning' variant='subtle' borderRadius='md'>
-                <Alert.Indicator>
-                    <LuShieldAlert />
-                </Alert.Indicator>
-                <Alert.Content>
+            {!loading && !isAdmin && (
+                <Alert.Root status='warning'>
+                    <Alert.Indicator />
                     <Alert.Description>
                         Sensitive contact fields and edits are restricted.
                     </Alert.Description>
-                </Alert.Content>
-            </Alert.Root>
+                </Alert.Root>
+            )}
 
             <EmployeeTable
                 employees={employees}
-                onEdit={handleEditClick}
-                onDelete={deleteEmployee}
+                onEdit={isAdmin ? handleEditClick : () => {}}
+                onDelete={isAdmin ? deleteEmployee : () => {}}
             />
 
-            {dialogOpen && (
+            {dialogOpen && isAdmin && (
                 <EmployeeFormDialog
                     key={selected?.id ?? 'new'}
                     open={dialogOpen}
