@@ -7,11 +7,11 @@ A modern blue-themed Employee Management System built with **React**, **TypeScri
 - **Live URL:** `Add your deployed application URL here`
 - **GitHub Repository:** [https://github.com/kailamaechua/aerovault](https://github.com/kailamaechua/aerovault)
 - **Admin Test Account:**
-  - **Email:** `kailamaechua12@gmail.com`
+  - **Email:** `admin@aerovault.com`
   - **Password:** `Admin123`
 - **Staff Test Account:**
-  - **Email:** `bacoralthea@gmail.com`
-  - **Password:** `ADMIN123`
+  - **Email:** `employee@aerovault.com`
+  - **Password:** `Employee123`
 - **Risk Assessment Plan:** See [`RISK_ASSESSMENT.md`](https://github.com/kailamaechua/aerovault/blob/main/RISK_ASSESSMENT.md)
 
 ## Key Features
