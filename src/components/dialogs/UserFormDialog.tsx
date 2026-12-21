@@ -18,6 +18,8 @@ interface UserFormDialogProps {
     onSubmit: (values: UserFormValues) => Promise<void>
 }
 
+type UserFieldKey = Exclude<keyof UserFormValues, 'is_admin'>
+
 export default function UserFormDialog({
     open, user, onClose, onSubmit
 }: UserFormDialogProps) {
@@ -67,31 +69,35 @@ export default function UserFormDialog({
 
                             <Dialog.Body>
                                 <Stack gap="0.875rem">
-                                    {USER_FIELDS.map((field) => (
-                                        <Field.Root
-                                            key={field.key}
-                                            required={field.required}
-                                        >
-                                            <Field.Label fontSize="0.8125rem">
-                                                {field.label}
-                                            </Field.Label>
+                                    {USER_FIELDS.map((field) => {
+                                        const key = field.key as UserFieldKey
 
-                                            <Input
-                                                type={field.type ?? 'text'}
-                                                value={values[field.key]}
+                                        return (
+                                            <Field.Root
+                                                key={key}
                                                 required={field.required}
-                                                onChange={(e) =>
-                                                    setValues((prev) => ({
-                                                        ...prev,
-                                                        [field.key]: e.target.value,
-                                                    }))
-                                                }
-                                                placeholder={field.placeholder}
-                                                h="2.5rem"
-                                                fontSize="0.875rem"
-                                            />
-                                        </Field.Root>
-                                    ))}
+                                            >
+                                                <Field.Label fontSize="0.8125rem">
+                                                    {field.label}
+                                                </Field.Label>
+
+                                                <Input
+                                                    type={field.type ?? 'text'}
+                                                    value={values[key]}
+                                                    required={field.required}
+                                                    onChange={(e) =>
+                                                        setValues((prev) => ({
+                                                            ...prev,
+                                                            [key]: e.target.value,
+                                                        }))
+                                                    }
+                                                    placeholder={field.placeholder}
+                                                    h="2.5rem"
+                                                    fontSize="0.875rem"
+                                                />
+                                            </Field.Root>
+                                        )
+                                    })}
 
                                     <Checkbox.Root
                                         checked={values.is_admin}
