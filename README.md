@@ -10,7 +10,7 @@ A modern blue-themed Employee Management System built with **React**, **TypeScri
 
 ## Live Deployment & Test Credentials
 
-- **Live URL:** `https://aerovault-jrzt.onrender.com/login`
+- **Live URL:** `https://aerovault-jrzt.onrender.com`
 - **GitHub Repository:** [https://github.com/kailamaechua/aerovault](https://github.com/kailamaechua/aerovault)
 - **Admin Test Account:**
   - **Email:** `admin@aerovault.com`
