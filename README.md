@@ -2,6 +2,12 @@
 
 A modern blue-themed Employee Management System built with **React**, **TypeScript**, **Vite**, **Chakra UI v3**, **React Router DOM**, and **Supabase**, featuring secure authentication, role-based access control (RBAC), employee management, and database security.
 
+## GROUP MEMBERS:
+
+**Althea Bacor**
+**Kaila Chua**
+**Kem Kenneth Tabacon**
+
 ## Live Deployment & Test Credentials
 
 - **Live URL:** `Add your deployed application URL here`
