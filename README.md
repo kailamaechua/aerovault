@@ -4,9 +4,9 @@ A modern blue-themed Employee Management System built with **React**, **TypeScri
 
 ## GROUP MEMBERS:
 
-**Althea Bacor**
-**Kaila Chua**
-**Kem Kenneth Tabacon**
+- **Althea Bacor**
+- **Kaila Chua**
+- **Kem Kenneth Tabacon**
 
 ## Live Deployment & Test Credentials
 
