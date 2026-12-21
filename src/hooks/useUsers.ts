@@ -1,6 +1,11 @@
 
 import { useEffect, useState } from 'react'
-import { USER_TABLE, type AppUser, type UserFormValues } from '@/types/user'
+import { supabase } from '@/lib/supabaseClient'
+import {
+    USER_TABLE,
+    type AppUser,
+    type UserFormValues
+} from '@/types/user'
 import { notifyTransaction } from '@/utils/notify'
 import { supabaseRest } from '@/utils/supabaseRest'
 
@@ -34,12 +39,7 @@ export function useUsers(
 
             if (!active) return
 
-            if (ok && Array.isArray(data)) {
-                setUsers(sortByFullName(data))
-            } else {
-                setUsers([])
-            }
-
+            setUsers(ok && Array.isArray(data) ? sortByFullName(data) : [])
             setLoading(false)
         }
 
@@ -54,20 +54,31 @@ export function useUsers(
     const addUser = async (values: UserFormValues) => {
         if (!isAdmin) return
 
-        const { ok, data } = await supabaseRest<AppUser[]>(USER_TABLE, {
-            method: 'POST',
-            headers: { Prefer: 'return=representation' },
-            body: JSON.stringify(values),
-        })
+        const { data, error } = await supabase.functions.invoke(
+            'create-user',
+            { body: values }
+        )
 
-        if (ok) {
-            const next = data?.[0]
-            if (next) {
-                setUsers((prev) => sortByFullName([...prev, next]))
-            }
+        if (error || !data?.success) {
+            console.error('Create user error:', error || data?.error)
+            notifyTransaction(false, 'User added', data?.error || 'Failed to create user')
+            return
         }
 
-        notifyTransaction(ok, 'User added', 'Failed to add user')
+        const newUser: AppUser = {
+            id: data.userId,
+            full_name: [
+                values.f_name,
+                values.m_name,
+                values.l_name,
+                values.ext_name,
+            ].filter(Boolean).join(' '),
+            email: values.email,
+            is_admin: values.is_admin,
+        }
+
+        setUsers((prev) => sortByFullName([...prev, newUser]))
+        notifyTransaction(true, 'User added', 'Failed to create user')
     }
 
     return { users, loading, addUser }
